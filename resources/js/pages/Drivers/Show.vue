@@ -183,7 +183,7 @@ const isLicenseExpired = (expiryDate: string) => {
 
                         <div>
                             <dt class="text-sm font-medium text-gray-500">Hourly Rate</dt>
-                            <dd class="mt-1 text-sm text-gray-900">${{ driver.hourly_rate.toFixed(2) }}/hour</dd>
+                            <dd class="mt-1 text-sm text-gray-900">${{ driver.hourly_rate }}/hour</dd>
                         </div>
 
                         <div v-if="driver.endorsements && driver.endorsements.length > 0">

@@ -105,7 +105,7 @@ const isLicenseExpiringSoon = (expiryDate: string) => {
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 text-sm whitespace-nowrap text-gray-900">${{ driver.hourly_rate.toFixed(2) }}/hr</td>
+                                <td class="px-6 py-4 text-sm whitespace-nowrap text-gray-900">${{ driver.hourly_rate }}/hr</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span
                                         :class="[
