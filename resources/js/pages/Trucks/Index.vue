@@ -26,6 +26,8 @@ interface Props {
 
 const props = defineProps<Props>();
 
+console.log('Trucks data:', props.trucks.data);
+
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
     { title: 'Trucks', href: '/trucks' },
@@ -85,11 +87,11 @@ const getStatusColor = (status: string) => {
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span :class="['rounded-full px-2 py-1 text-xs font-medium', getStatusColor(truck.status)]">
-                                        {{ truck.status.replace('_', ' ') }}
+                                        {{ truck.status.replaceAll('_', ' ').toUpperCase() }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-sm whitespace-nowrap text-gray-900">
-                                    <span v-if="truck.hourly_rate"> ${{ truck.hourly_rate.toFixed(2) }}/hr </span>
+                                    <span v-if="truck.hourly_rate"> ${{ truck.hourly_rate }}/hr </span>
                                     <span v-else class="text-gray-400">Not set</span>
                                 </td>
                                 <td class="px-6 py-4 text-right text-sm font-medium whitespace-nowrap">
