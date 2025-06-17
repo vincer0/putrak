@@ -203,6 +203,93 @@ const getStatusColor = (status: string) => {
                     </div>
                 </div>
             </div>
+
+            <!-- Quick Navigation Cards -->
+            <div class="mb-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <Link href="/customers" class="block">
+                    <div class="rounded-lg border bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                        <div class="flex items-center">
+                            <div class="mr-4 rounded-full bg-blue-100 p-3">
+                                <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">Manage Customers</h3>
+                                <p class="text-sm text-gray-500">View and manage customer database</p>
+                            </div>
+                        </div>
+                    </div>
+                </Link>
+
+                <Link href="/trucks" class="block">
+                    <div class="rounded-lg border bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                        <div class="flex items-center">
+                            <div class="mr-4 rounded-full bg-green-100 p-3">
+                                <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">Fleet Management</h3>
+                                <p class="text-sm text-gray-500">Manage vacuum truck fleet</p>
+                            </div>
+                        </div>
+                    </div>
+                </Link>
+
+                <Link href="/drivers" class="block">
+                    <div class="rounded-lg border bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                        <div class="flex items-center">
+                            <div class="mr-4 rounded-full bg-purple-100 p-3">
+                                <svg class="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">Driver Management</h3>
+                                <p class="text-sm text-gray-500">Manage driver profiles and CDL info</p>
+                            </div>
+                        </div>
+                    </div>
+                </Link>
+
+                <Link href="/jobs" class="block">
+                    <div class="rounded-lg border bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                        <div class="flex items-center">
+                            <div class="mr-4 rounded-full bg-yellow-100 p-3">
+                                <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">Job Scheduling</h3>
+                                <p class="text-sm text-gray-500">Schedule and track service jobs</p>
+                            </div>
+                        </div>
+                    </div>
+                </Link>
+            </div>
         </div>
     </AppLayout>
 </template>
