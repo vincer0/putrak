@@ -73,15 +73,15 @@ const breadcrumbs: BreadcrumbItem[] = [
 const getStatusColor = (status: string) => {
     switch (status) {
         case 'scheduled':
-            return 'text-blue-600 bg-blue-100';
+            return 'text-blue-600 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/30';
         case 'in_progress':
-            return 'text-yellow-600 bg-yellow-100';
+            return 'text-yellow-600 dark:text-yellow-300 bg-yellow-100 dark:bg-yellow-900/30';
         case 'completed':
-            return 'text-green-600 bg-green-100';
+            return 'text-green-600 dark:text-green-300 bg-green-100 dark:bg-green-900/30';
         case 'cancelled':
-            return 'text-red-600 bg-red-100';
+            return 'text-red-600 dark:text-red-300 bg-red-100 dark:bg-red-900/30';
         default:
-            return 'text-gray-600 bg-gray-100';
+            return 'text-muted-foreground bg-muted';
     }
 };
 
@@ -109,14 +109,14 @@ const formatDateTime = (dateTimeString: string) => {
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            <div class="overflow-hidden rounded-lg bg-white shadow-sm">
-                <div class="border-b border-gray-200 px-6 py-4">
+            <div class="overflow-hidden rounded-lg border bg-card shadow-sm">
+                <div class="border-b border-border px-6 py-4">
                     <div class="flex items-center justify-between">
                         <div>
-                            <h1 class="text-2xl font-bold text-gray-900">
+                            <h1 class="text-2xl font-bold text-foreground">
                                 {{ job.job_number }}
                             </h1>
-                            <p class="text-gray-600">{{ job.service_type.name }}</p>
+                            <p class="text-muted-foreground">{{ job.service_type.name }}</p>
                         </div>
                         <span :class="['rounded-full px-3 py-1 text-sm font-medium', getStatusColor(job.status)]">
                             {{ job.status.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase()) }}
@@ -127,79 +127,81 @@ const formatDateTime = (dateTimeString: string) => {
                 <div class="px-6 py-4">
                     <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Customer</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Customer</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 <div class="font-medium">{{ job.customer.company || job.customer.name }}</div>
-                                <div v-if="job.customer.company" class="text-gray-600">{{ job.customer.name }}</div>
+                                <div v-if="job.customer.company" class="text-muted-foreground">{{ job.customer.name }}</div>
                             </dd>
                         </div>
 
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Scheduled Date & Time</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Scheduled Date & Time</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 <div>{{ formatDate(job.scheduled_date) }}</div>
-                                <div class="text-gray-600">{{ job.scheduled_time }}</div>
+                                <div class="text-muted-foreground">{{ job.scheduled_time }}</div>
                             </dd>
                         </div>
 
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Truck</dt>
-                            <dd class="mt-1 text-sm text-gray-900">{{ job.truck.truck_number }} - {{ job.truck.make }} {{ job.truck.model }}</dd>
+                            <dt class="text-sm font-medium text-muted-foreground">Truck</dt>
+                            <dd class="mt-1 text-sm text-foreground">{{ job.truck.truck_number }} - {{ job.truck.make }} {{ job.truck.model }}</dd>
                         </div>
 
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Driver</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Driver</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 {{ job.driver.name }}
                             </dd>
                         </div>
 
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Job Location</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Job Location</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 <div>{{ job.job_address }}</div>
                                 <div>{{ job.job_city }}, {{ job.job_state }} {{ job.job_zip }}</div>
                             </dd>
                         </div>
 
                         <div>
-                            <dt class="text-sm font-medium text-gray-500">Service Type</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Service Type</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 {{ job.service_type.name }}
                             </dd>
                         </div>
 
                         <div v-if="job.started_at" class="sm:col-span-2">
-                            <dt class="text-sm font-medium text-gray-500">Timeline</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Timeline</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 <div>Started: {{ formatDateTime(job.started_at) }}</div>
                                 <div v-if="job.completed_at">Completed: {{ formatDateTime(job.completed_at) }}</div>
                             </dd>
                         </div>
 
                         <div v-if="job.gallons_pumped || job.hours_worked">
-                            <dt class="text-sm font-medium text-gray-500">Work Summary</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Work Summary</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 <div v-if="job.gallons_pumped">{{ job.gallons_pumped.toLocaleString() }} gallons pumped</div>
                                 <div v-if="job.hours_worked">{{ job.hours_worked }} hours worked</div>
                             </dd>
                         </div>
 
                         <div v-if="job.total_amount">
-                            <dt class="text-sm font-medium text-gray-500">Total Amount</dt>
-                            <dd class="mt-1 text-sm text-gray-900">${{ job.total_amount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}</dd>
+                            <dt class="text-sm font-medium text-muted-foreground">Total Amount</dt>
+                            <dd class="mt-1 text-sm text-foreground">
+                                ${{ job.total_amount.toLocaleString('en-US', { minimumFractionDigits: 2 }) }}
+                            </dd>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <dt class="text-sm font-medium text-gray-500">Job Description</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Job Description</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 {{ job.job_description }}
                             </dd>
                         </div>
 
                         <div v-if="job.notes" class="sm:col-span-2">
-                            <dt class="text-sm font-medium text-gray-500">Notes</dt>
-                            <dd class="mt-1 text-sm text-gray-900">
+                            <dt class="text-sm font-medium text-muted-foreground">Notes</dt>
+                            <dd class="mt-1 text-sm text-foreground">
                                 {{ job.notes }}
                             </dd>
                         </div>
