@@ -20,6 +20,7 @@ class Job extends Model
     protected $fillable = [
         'job_number',
         'customer_id',
+        'customer_location_id',
         'truck_id',
         'driver_id',
         'service_type_id',
@@ -43,6 +44,14 @@ class Job extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    /**
+     * Get the customer location for this job.
+     */
+    public function customerLocation(): BelongsTo
+    {
+        return $this->belongsTo(CustomerLocation::class);
     }
 
     public function driver(): BelongsTo
