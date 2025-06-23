@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import JobListCard from '@/components/JobListCard.vue';
-import NavigationCard from '@/components/NavigationCard.vue';
 import StatsCard from '@/components/StatsCard.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
@@ -74,50 +73,46 @@ const driverIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-6 p-6">
-            <!-- Stats Cards -->
+            <!-- Stats Cards with Navigation -->
             <div class="grid gap-4 md:grid-cols-4">
-                <StatsCard title="Active Trucks" :value="stats.total_trucks" :icon="truckIcon" icon-color="blue" />
-                <StatsCard title="Active Jobs" :value="stats.active_jobs" :icon="jobIcon" icon-color="yellow" />
-                <StatsCard title="Total Customers" :value="stats.total_customers" :icon="customerIcon" icon-color="green" />
-                <StatsCard title="Available Drivers" :value="stats.available_drivers" :icon="driverIcon" icon-color="purple" />
+                <StatsCard
+                    title="Active Trucks"
+                    :value="stats.total_trucks"
+                    :icon="truckIcon"
+                    icon-color="blue"
+                    button-text="Manage Fleet"
+                    button-href="/trucks"
+                />
+                <StatsCard
+                    title="Active Jobs"
+                    :value="stats.active_jobs"
+                    :icon="jobIcon"
+                    icon-color="yellow"
+                    button-text="Schedule Jobs"
+                    button-href="/jobs"
+                />
+                <StatsCard
+                    title="Total Customers"
+                    :value="stats.total_customers"
+                    :icon="customerIcon"
+                    icon-color="green"
+                    button-text="Manage Customers"
+                    button-href="/customers"
+                />
+                <StatsCard
+                    title="Available Drivers"
+                    :value="stats.available_drivers"
+                    :icon="driverIcon"
+                    icon-color="purple"
+                    button-text="Manage Drivers"
+                    button-href="/drivers"
+                />
             </div>
 
             <!-- Job Lists -->
             <div class="grid gap-6 lg:grid-cols-2">
                 <JobListCard title="Today's Jobs" :jobs="todaysJobs" empty-message="No jobs scheduled for today" />
                 <JobListCard title="Recent Jobs" :jobs="recentJobs" empty-message="No recent jobs" :show-service-type="true" />
-            </div>
-
-            <!-- Quick Navigation Cards -->
-            <div class="mb-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                <NavigationCard
-                    href="/customers"
-                    title="Manage Customers"
-                    description="View and manage customer database"
-                    :icon="customerIcon"
-                    icon-color="blue"
-                />
-                <NavigationCard
-                    href="/trucks"
-                    title="Fleet Management"
-                    description="Manage vacuum truck fleet"
-                    :icon="truckIcon"
-                    icon-color="green"
-                />
-                <NavigationCard
-                    href="/drivers"
-                    title="Driver Management"
-                    description="Manage driver profiles and CDL info"
-                    :icon="driverIcon"
-                    icon-color="purple"
-                />
-                <NavigationCard
-                    href="/jobs"
-                    title="Job Scheduling"
-                    description="Schedule and track service jobs"
-                    :icon="jobIcon"
-                    icon-color="yellow"
-                />
             </div>
         </div>
     </AppLayout>
