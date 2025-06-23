@@ -1,12 +1,26 @@
 <script setup lang="ts">
+import LocationTypeBadge from '@/components/LocationTypeBadge.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
+import { computed, ref, watch } from 'vue';
 
 interface Customer {
     id: number;
     name: string;
     company?: string;
+}
+
+interface CustomerLocation {
+    id: number;
+    name: string;
+    location_type: string;
+    address: string;
+    city: string;
+    state: string;
+    zip_code: string;
+    latitude?: number;
+    longitude?: number;
 }
 
 interface Truck {
@@ -31,6 +45,8 @@ interface Props {
     trucks: Truck[];
     drivers: Driver[];
     serviceTypes: ServiceType[];
+    customer_id?: number;
+    customer_location_id?: number;
 }
 
 const props = defineProps<Props>();
@@ -42,7 +58,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const form = useForm({
-    customer_id: '',
+    customer_id: props.customer_id?.toString() || '',
+    customer_location_id: props.customer_location_id?.toString() || '',
     truck_id: '',
     driver_id: '',
     service_type_id: '',
@@ -55,6 +72,87 @@ const form = useForm({
     job_description: '',
     notes: '',
 });
+
+const customerLocations = ref<CustomerLocation[]>([]);
+const loadingLocations = ref(false);
+const useCustomerLocation = ref(!!props.customer_location_id);
+
+// Watch for customer changes to fetch their locations
+watch(
+    () => form.customer_id,
+    async (newCustomerId) => {
+        if (newCustomerId) {
+            await fetchCustomerLocations(newCustomerId);
+
+            // If we have a pre-selected location, use it
+            if (props.customer_location_id && customerLocations.value.find((loc) => loc.id === props.customer_location_id)) {
+                form.customer_location_id = props.customer_location_id.toString();
+                useCustomerLocation.value = true;
+                populateAddressFromLocation();
+            }
+        } else {
+            customerLocations.value = [];
+            form.customer_location_id = '';
+        }
+    },
+    { immediate: true },
+);
+
+// Watch for location selection changes
+watch(
+    () => form.customer_location_id,
+    () => {
+        if (form.customer_location_id && useCustomerLocation.value) {
+            populateAddressFromLocation();
+        }
+    },
+);
+
+// Watch for useCustomerLocation toggle
+watch(useCustomerLocation, (value) => {
+    if (value && form.customer_location_id) {
+        populateAddressFromLocation();
+    } else if (!value) {
+        // Clear address fields when switching to manual entry
+        form.job_address = '';
+        form.job_city = '';
+        form.job_state = '';
+        form.job_zip = '';
+    }
+});
+
+const selectedLocation = computed(() => {
+    if (!form.customer_location_id) return null;
+    return customerLocations.value.find((loc) => loc.id === parseInt(form.customer_location_id));
+});
+
+const hasSelectedLocation = computed(() => {
+    return useCustomerLocation.value && selectedLocation.value !== null && selectedLocation.value !== undefined;
+});
+
+const fetchCustomerLocations = async (customerId: string) => {
+    loadingLocations.value = true;
+    try {
+        const response = await fetch(`/api/customers/${customerId}/locations`);
+        if (response.ok) {
+            customerLocations.value = await response.json();
+        }
+    } catch (error) {
+        console.error('Failed to fetch customer locations:', error);
+    } finally {
+        loadingLocations.value = false;
+    }
+};
+
+const populateAddressFromLocation = () => {
+    const location = selectedLocation.value;
+    if (location && useCustomerLocation.value) {
+        form.job_address = location.address;
+        form.job_city = location.city;
+        form.job_state = location.state;
+        form.job_zip = location.zip_code;
+    }
+};
 
 const submit = () => {
     form.post('/jobs');
@@ -91,6 +189,80 @@ const submit = () => {
                                 </option>
                             </select>
                             <p v-if="form.errors.customer_id" class="mt-1 text-sm text-red-600">{{ form.errors.customer_id }}</p>
+                        </div>
+
+                        <!-- Customer Location Selection -->
+                        <div v-if="form.customer_id" class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <h3 class="text-md font-medium text-gray-900">Service Location</h3>
+                                <div class="flex items-center space-x-2">
+                                    <input
+                                        id="use_customer_location"
+                                        v-model="useCustomerLocation"
+                                        type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                    />
+                                    <label for="use_customer_location" class="text-sm text-gray-700"> Use saved customer location </label>
+                                </div>
+                            </div>
+
+                            <div v-if="useCustomerLocation" class="rounded-lg bg-blue-50 p-4">
+                                <div v-if="loadingLocations" class="text-sm text-gray-600">Loading customer locations...</div>
+                                <div v-else-if="customerLocations.length === 0" class="text-sm text-gray-600">
+                                    No saved locations found for this customer.
+                                    <button type="button" @click="useCustomerLocation = false" class="ml-2 text-blue-600 hover:text-blue-800">
+                                        Enter address manually
+                                    </button>
+                                </div>
+                                <div v-else>
+                                    <label for="customer_location_id" class="mb-2 block text-sm font-medium text-gray-700"> Select Location * </label>
+                                    <select
+                                        id="customer_location_id"
+                                        v-model="form.customer_location_id"
+                                        required
+                                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        :class="{ 'border-red-500': form.errors.customer_location_id }"
+                                    >
+                                        <option value="">Select a location</option>
+                                        <option v-for="location in customerLocations" :key="location.id" :value="location.id">
+                                            {{ location.name }} ({{ location.address }})
+                                        </option>
+                                    </select>
+                                    <p v-if="form.errors.customer_location_id" class="mt-1 text-sm text-red-600">
+                                        {{ form.errors.customer_location_id }}
+                                    </p>
+
+                                    <!-- Selected Location Details -->
+                                    <div v-if="selectedLocation" class="mt-3 rounded border bg-white p-3">
+                                        <div class="mb-2 flex items-center justify-between">
+                                            <h4 class="font-medium text-gray-900">{{ selectedLocation.name }}</h4>
+                                            <LocationTypeBadge :type="selectedLocation.location_type" variant="small" />
+                                        </div>
+                                        <div class="text-sm text-gray-600">
+                                            <div>{{ selectedLocation.address }}</div>
+                                            <div>{{ selectedLocation.city }}, {{ selectedLocation.state }} {{ selectedLocation.zip_code }}</div>
+                                            <div v-if="selectedLocation.latitude && selectedLocation.longitude" class="mt-1 flex items-center">
+                                                <svg class="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                                    ></path>
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                                                    ></path>
+                                                </svg>
+                                                GPS: {{ Number(selectedLocation.latitude).toFixed(6) }},
+                                                {{ Number(selectedLocation.longitude).toFixed(6) }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Service Type -->
@@ -177,9 +349,12 @@ const submit = () => {
                             </div>
                         </div>
 
-                        <!-- Job Location -->
-                        <div>
-                            <h3 class="text-md mb-3 font-medium text-gray-900">Job Location</h3>
+                        <!-- Job Location (Manual Entry) -->
+                        <div v-if="!hasSelectedLocation">
+                            <div class="mb-3 flex items-center justify-between">
+                                <h3 class="text-md font-medium text-gray-900">Job Location</h3>
+                                <span v-if="!form.customer_id" class="text-sm text-gray-500"> Select a customer first to use saved locations </span>
+                            </div>
                             <div class="space-y-4">
                                 <div>
                                     <label for="job_address" class="mb-1 block text-sm font-medium text-gray-700"> Street Address * </label>
@@ -188,7 +363,8 @@ const submit = () => {
                                         v-model="form.job_address"
                                         type="text"
                                         required
-                                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                        :disabled="hasSelectedLocation"
+                                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                                         :class="{ 'border-red-500': form.errors.job_address }"
                                     />
                                     <p v-if="form.errors.job_address" class="mt-1 text-sm text-red-600">{{ form.errors.job_address }}</p>
@@ -202,7 +378,8 @@ const submit = () => {
                                             v-model="form.job_city"
                                             type="text"
                                             required
-                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                            :disabled="hasSelectedLocation"
+                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                                             :class="{ 'border-red-500': form.errors.job_city }"
                                         />
                                         <p v-if="form.errors.job_city" class="mt-1 text-sm text-red-600">{{ form.errors.job_city }}</p>
@@ -216,7 +393,8 @@ const submit = () => {
                                             type="text"
                                             required
                                             maxlength="2"
-                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                            :disabled="hasSelectedLocation"
+                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                                             :class="{ 'border-red-500': form.errors.job_state }"
                                         />
                                         <p v-if="form.errors.job_state" class="mt-1 text-sm text-red-600">{{ form.errors.job_state }}</p>
@@ -229,7 +407,8 @@ const submit = () => {
                                             v-model="form.job_zip"
                                             type="text"
                                             required
-                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                            :disabled="hasSelectedLocation"
+                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                                             :class="{ 'border-red-500': form.errors.job_zip }"
                                         />
                                         <p v-if="form.errors.job_zip" class="mt-1 text-sm text-red-600">{{ form.errors.job_zip }}</p>
