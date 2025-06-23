@@ -1,23 +1,23 @@
 <template>
     <AppLayout title="Add Customer Location">
         <template #header>
-            <h2 class="text-xl leading-tight font-semibold text-gray-800">Add Customer Location</h2>
+            <h2 class="text-xl leading-tight font-semibold text-foreground">Add Customer Location</h2>
         </template>
 
         <div class="py-12">
             <div class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-                <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                    <div class="border-b border-gray-200 bg-white p-6">
+                <div class="overflow-hidden border bg-card shadow-sm sm:rounded-lg">
+                    <div class="border-b border-border bg-card p-6">
                         <form @submit.prevent="submitForm" class="space-y-6">
                             <!-- Customer Selection -->
                             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
                                 <div>
-                                    <label for="customer_id" class="mb-2 block text-sm font-medium text-gray-700"> Customer * </label>
+                                    <label for="customer_id" class="mb-2 block text-sm font-medium text-foreground"> Customer * </label>
                                     <select
                                         id="customer_id"
                                         v-model="form.customer_id"
                                         required
-                                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                        class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                     >
                                         <option value="">Select a customer</option>
                                         <option v-for="customer in customers" :key="customer.id" :value="customer.id">
@@ -28,12 +28,12 @@
                                 </div>
 
                                 <div>
-                                    <label for="location_type" class="mb-2 block text-sm font-medium text-gray-700"> Location Type * </label>
+                                    <label for="location_type" class="mb-2 block text-sm font-medium text-foreground"> Location Type * </label>
                                     <select
                                         id="location_type"
                                         v-model="form.location_type"
                                         required
-                                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                        class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                     >
                                         <option value="">Select location type</option>
                                         <option v-for="(label, value) in locationTypes" :key="value" :value="value">
@@ -46,53 +46,53 @@
 
                             <!-- Location Details -->
                             <div>
-                                <label for="name" class="mb-2 block text-sm font-medium text-gray-700"> Location Name * </label>
+                                <label for="name" class="mb-2 block text-sm font-medium text-foreground"> Location Name * </label>
                                 <input
                                     id="name"
                                     v-model="form.name"
                                     type="text"
                                     required
                                     placeholder="e.g., Main Restaurant Kitchen, Residential Septic Tank"
-                                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                    class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                 />
                                 <InputError :message="errors.name" />
-                                <p class="mt-1 text-sm text-gray-500">Give this location a descriptive name to identify it easily</p>
+                                <p class="mt-1 text-sm text-muted-foreground">Give this location a descriptive name to identify it easily</p>
                             </div>
 
                             <!-- Address Information -->
-                            <div class="rounded-lg bg-gray-50 p-4">
-                                <h3 class="mb-4 text-lg font-medium text-gray-900">Address Information</h3>
+                            <div class="rounded-lg bg-muted/50 p-4">
+                                <h3 class="mb-4 text-lg font-medium text-foreground">Address Information</h3>
 
                                 <div class="space-y-4">
                                     <div>
-                                        <label for="address" class="mb-2 block text-sm font-medium text-gray-700"> Street Address * </label>
+                                        <label for="address" class="mb-2 block text-sm font-medium text-foreground"> Street Address * </label>
                                         <input
                                             id="address"
                                             v-model="form.address"
                                             type="text"
                                             required
                                             placeholder="123 Main Street"
-                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                            class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                         />
                                         <InputError :message="errors.address" />
                                     </div>
 
                                     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                                         <div>
-                                            <label for="city" class="mb-2 block text-sm font-medium text-gray-700"> City * </label>
+                                            <label for="city" class="mb-2 block text-sm font-medium text-foreground"> City * </label>
                                             <input
                                                 id="city"
                                                 v-model="form.city"
                                                 type="text"
                                                 required
                                                 placeholder="City"
-                                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                                class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                             />
                                             <InputError :message="errors.city" />
                                         </div>
 
                                         <div>
-                                            <label for="state" class="mb-2 block text-sm font-medium text-gray-700"> State * </label>
+                                            <label for="state" class="mb-2 block text-sm font-medium text-foreground"> State * </label>
                                             <input
                                                 id="state"
                                                 v-model="form.state"
@@ -100,20 +100,20 @@
                                                 required
                                                 placeholder="CA"
                                                 maxlength="2"
-                                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                                class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                             />
                                             <InputError :message="errors.state" />
                                         </div>
 
                                         <div>
-                                            <label for="zip_code" class="mb-2 block text-sm font-medium text-gray-700"> ZIP Code * </label>
+                                            <label for="zip_code" class="mb-2 block text-sm font-medium text-foreground"> ZIP Code * </label>
                                             <input
                                                 id="zip_code"
                                                 v-model="form.zip_code"
                                                 type="text"
                                                 required
                                                 placeholder="12345"
-                                                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                                class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                             />
                                             <InputError :message="errors.zip_code" />
                                         </div>
@@ -122,35 +122,35 @@
                             </div>
 
                             <!-- GPS Coordinates -->
-                            <div class="rounded-lg bg-blue-50 p-4">
-                                <h3 class="mb-4 text-lg font-medium text-gray-900">
+                            <div class="rounded-lg bg-blue-50 p-4 dark:bg-blue-950/30">
+                                <h3 class="mb-4 text-lg font-medium text-foreground">
                                     GPS Coordinates
-                                    <span class="text-sm font-normal text-gray-600">(Optional but recommended)</span>
+                                    <span class="text-sm font-normal text-muted-foreground">(Optional but recommended)</span>
                                 </h3>
 
                                 <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                                     <div>
-                                        <label for="latitude" class="mb-2 block text-sm font-medium text-gray-700"> Latitude </label>
+                                        <label for="latitude" class="mb-2 block text-sm font-medium text-foreground"> Latitude </label>
                                         <input
                                             id="latitude"
                                             v-model="form.latitude"
                                             type="number"
                                             step="any"
                                             placeholder="34.0522"
-                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                            class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                         />
                                         <InputError :message="errors.latitude" />
                                     </div>
 
                                     <div>
-                                        <label for="longitude" class="mb-2 block text-sm font-medium text-gray-700"> Longitude </label>
+                                        <label for="longitude" class="mb-2 block text-sm font-medium text-foreground"> Longitude </label>
                                         <input
                                             id="longitude"
                                             v-model="form.longitude"
                                             type="number"
                                             step="any"
                                             placeholder="-118.2437"
-                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                            class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                         />
                                         <InputError :message="errors.longitude" />
                                     </div>
@@ -161,11 +161,11 @@
                                         type="button"
                                         @click="getCurrentLocation"
                                         :disabled="gettingLocation"
-                                        class="inline-flex items-center rounded-md border border-blue-300 bg-white px-3 py-2 text-sm leading-4 font-medium text-blue-700 shadow-sm hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none disabled:opacity-50"
+                                        class="inline-flex items-center rounded-md border border-blue-300 bg-background px-3 py-2 text-sm leading-4 font-medium text-blue-700 shadow-sm hover:bg-blue-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none disabled:opacity-50 dark:text-blue-400 dark:hover:bg-blue-950/30"
                                     >
                                         <svg
                                             v-if="gettingLocation"
-                                            class="mr-2 -ml-1 h-4 w-4 animate-spin text-blue-700"
+                                            class="mr-2 -ml-1 h-4 w-4 animate-spin text-blue-700 dark:text-blue-400"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                         >
@@ -197,9 +197,14 @@
                                         type="button"
                                         @click="geocodeAddress"
                                         :disabled="geocoding || !canGeocode"
-                                        class="inline-flex items-center rounded-md border border-green-300 bg-white px-3 py-2 text-sm leading-4 font-medium text-green-700 shadow-sm hover:bg-green-50 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none disabled:opacity-50"
+                                        class="inline-flex items-center rounded-md border border-green-300 bg-background px-3 py-2 text-sm leading-4 font-medium text-green-700 shadow-sm hover:bg-green-50 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none disabled:opacity-50 dark:text-green-400 dark:hover:bg-green-950/30"
                                     >
-                                        <svg v-if="geocoding" class="mr-2 -ml-1 h-4 w-4 animate-spin text-green-700" fill="none" viewBox="0 0 24 24">
+                                        <svg
+                                            v-if="geocoding"
+                                            class="mr-2 -ml-1 h-4 w-4 animate-spin text-green-700 dark:text-green-400"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                        >
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path
                                                 class="opacity-75"
@@ -219,23 +224,23 @@
                                     </button>
                                 </div>
 
-                                <p class="mt-2 text-sm text-gray-600">
+                                <p class="mt-2 text-sm text-muted-foreground">
                                     GPS coordinates help drivers find locations efficiently and improve route planning.
                                 </p>
                             </div>
 
                             <!-- Notes -->
                             <div>
-                                <label for="notes" class="mb-2 block text-sm font-medium text-gray-700"> Service Notes </label>
+                                <label for="notes" class="mb-2 block text-sm font-medium text-foreground"> Service Notes </label>
                                 <textarea
                                     id="notes"
                                     v-model="form.notes"
                                     rows="3"
                                     placeholder="Special instructions, access information, service history notes..."
-                                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                    class="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                 ></textarea>
                                 <InputError :message="errors.notes" />
-                                <p class="mt-1 text-sm text-gray-500">Add any relevant information for service technicians</p>
+                                <p class="mt-1 text-sm text-muted-foreground">Add any relevant information for service technicians</p>
                             </div>
 
                             <!-- Status -->
@@ -244,25 +249,25 @@
                                     id="is_active"
                                     v-model="form.is_active"
                                     type="checkbox"
-                                    class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                    class="h-4 w-4 rounded border-input text-blue-600 focus:ring-blue-500"
                                 />
-                                <label for="is_active" class="ml-2 block text-sm text-gray-700">
+                                <label for="is_active" class="ml-2 block text-sm text-foreground">
                                     Location is active and available for scheduling
                                 </label>
                             </div>
 
                             <!-- Form Actions -->
-                            <div class="flex items-center justify-end space-x-4 border-t border-gray-200 pt-6">
+                            <div class="flex items-center justify-end space-x-4 border-t border-border pt-6">
                                 <Link
                                     :href="route('customer-locations.index')"
-                                    class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+                                    class="inline-flex items-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm hover:bg-muted focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                                 >
                                     Cancel
                                 </Link>
                                 <button
                                     type="submit"
                                     :disabled="processing"
-                                    class="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-xs font-semibold tracking-widest text-white uppercase transition duration-150 ease-in-out hover:bg-blue-700 focus:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none active:bg-blue-900 disabled:opacity-50"
+                                    class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-600"
                                 >
                                     <svg v-if="processing" class="mr-2 -ml-1 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -319,6 +324,9 @@ const form = useForm({
 const processing = ref(false);
 const gettingLocation = ref(false);
 const geocoding = ref(false);
+
+// Make errors accessible
+const errors = computed(() => form.errors);
 
 const canGeocode = computed(() => {
     return form.address && form.city && form.state;
