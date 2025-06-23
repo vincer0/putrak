@@ -22,13 +22,16 @@ defineProps<Props>();
                 :href="link.url"
                 :class="[
                     'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                    link.active ? 'bg-blue-600 text-white' : 'text-gray-700 hover:bg-gray-100',
+                    link.active ? 'bg-blue-600 text-white dark:bg-blue-500' : 'border border-border text-muted-foreground hover:bg-muted',
                 ]"
                 v-html="link.label"
             />
             <span
                 v-else
-                :class="['rounded-md px-3 py-2 text-sm font-medium', link.active ? 'bg-blue-600 text-white' : 'cursor-not-allowed text-gray-400']"
+                :class="[
+                    'rounded-md px-3 py-2 text-sm font-medium',
+                    link.active ? 'bg-blue-600 text-white dark:bg-blue-500' : 'cursor-not-allowed text-muted-foreground/50',
+                ]"
                 v-html="link.label"
             />
         </template>
