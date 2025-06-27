@@ -56,9 +56,14 @@ class CustomerController extends Controller
      */
     public function show(Customer $customer)
     {
-        $customer->load(['jobs' => function ($query) {
-            $query->with(['truck', 'driver', 'serviceType'])->latest()->take(10);
-        }]);
+        $customer->load([
+            'jobs' => function ($query) {
+                $query->with(['truck', 'driver', 'serviceType'])->latest()->take(10);
+            },
+            'locations' => function ($query) {
+                $query->orderBy('name');
+            },
+        ]);
 
         return Inertia::render('Customers/Show', [
             'customer' => $customer,
