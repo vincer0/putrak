@@ -35,4 +35,20 @@ class Customer extends Model
     {
         return $this->hasMany(Job::class);
     }
+
+    /**
+     * Get all locations for this customer.
+     */
+    public function locations(): HasMany
+    {
+        return $this->hasMany(CustomerLocation::class);
+    }
+
+    /**
+     * Get locations by type.
+     */
+    public function locationsByType(string $type): HasMany
+    {
+        return $this->hasMany(CustomerLocation::class)->where('location_type', $type);
+    }
 }

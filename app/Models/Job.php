@@ -45,6 +45,14 @@ class Job extends Model
         return $this->belongsTo(Customer::class);
     }
 
+    /**
+     * Get the customer location for this job.
+     */
+    public function customerLocation(): BelongsTo
+    {
+        return $this->belongsTo(CustomerLocation::class);
+    }
+
     public function driver(): BelongsTo
     {
         return $this->belongsTo(Driver::class);
