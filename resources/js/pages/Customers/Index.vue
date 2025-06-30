@@ -150,9 +150,11 @@ const getPaymentTermsLabel = (terms: string) => {
             </div>
 
             <!-- Pagination -->
-            <div v-if="customers.links.length > 3" class="mt-6 flex items-center justify-between">
+            <div v-if="customers.links && customers.links.length > 3" class="mt-6 flex items-center justify-between">
                 <div class="text-sm text-muted-foreground">
-                    Showing {{ customers.meta.from }} to {{ customers.meta.to }} of {{ customers.meta.total }} results
+                    <span v-if="customers.meta">
+                        Showing {{ customers.meta.from }} to {{ customers.meta.to }} of {{ customers.meta.total }} results
+                    </span>
                 </div>
                 <div class="flex space-x-1">
                     <template v-for="(link, index) in customers.links" :key="index">
