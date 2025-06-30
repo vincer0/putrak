@@ -37,8 +37,8 @@ class CustomerLocationFactory extends Factory
             'city' => $this->faker->city,
             'state' => $this->faker->stateAbbr,
             'zip_code' => $this->faker->postcode,
-            'latitude' => $this->faker->latitude(25, 50), // Roughly US latitude range
-            'longitude' => $this->faker->longitude(-125, -65), // Roughly US longitude range
+            'latitude' => $this->faker->latitude(53.35, 53.50), // Szczecin, Poland latitude range
+            'longitude' => $this->faker->longitude(14.45, 14.65), // Szczecin, Poland longitude range
             'notes' => $this->faker->optional(0.3)->sentence(),
             'is_active' => $this->faker->boolean(85), // 85% chance of being active
         ];
