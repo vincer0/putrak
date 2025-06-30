@@ -20,6 +20,7 @@ class Job extends Model
     protected $fillable = [
         'job_number',
         'customer_id',
+        'customer_location_id',
         'truck_id',
         'driver_id',
         'service_type_id',
