@@ -66,7 +66,7 @@ class TestDataSeeder extends Seeder
 
         foreach (range(1, 15) as $i) {
             Job::create([
-                'job_number' => 'JOB-2025-'.mb_str_pad($i, 4, '0', \STR_PAD_LEFT),
+                'job_number' => 'JOB-'.fake()->date('Ymd'),
                 'customer_id' => $customers->random()->id,
                 'truck_id' => $trucks->random()->id,
                 'driver_id' => $drivers->random()->id,

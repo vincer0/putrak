@@ -21,6 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('customer-locations', CustomerLocationController::class);
     Route::resource('drivers', DriverController::class);
     Route::resource('jobs', JobController::class);
+    Route::resource('customer-locations', CustomerLocationController::class);
 
     // API endpoint for getting customer locations via AJAX
     Route::get('api/customers/{customer}/locations', [CustomerLocationController::class, 'getCustomerLocations'])
